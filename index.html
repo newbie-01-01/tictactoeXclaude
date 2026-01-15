@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe | Ultimate Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Animated Background -->
+        <div class="bg-animation">
+            <div class="floating-shape shape1"></div>
+            <div class="floating-shape shape2"></div>
+            <div class="floating-shape shape3"></div>
+        </div>
+
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1>🎮 Tic Tac Toe</h1>
+            <p class="subtitle">Ultimate Edition</p>
+        </header>
+
+        <!-- Game Mode Selection -->
+        <div class="mode-selection" id="modeSelection">
+            <h2>Select Game Mode</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="startGame('pvp')">
+                    <span class="icon">👥</span>
+                    <span class="text">Player vs Player</span>
+                </button>
+                <button class="mode-btn" onclick="startGame('easy')">
+                    <span class="icon">🤖</span>
+                    <span class="text">vs AI (Easy)</span>
+                </button>
+                <button class="mode-btn" onclick="startGame('hard')">
+                    <span class="icon">🧠</span>
+                    <span class="text">vs AI (Hard)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="game-container" id="gameContainer" style="display: none;">
+            <!-- Score Board -->
+            <div class="scoreboard">
+                <div class="player-score player-x">
+                    <span class="player-label">Player X</span>
+                    <span class="score" id="scoreX">0</span>
+                </div>
+                <div class="draws-score">
+                    <span class="player-label">Draws</span>
+                    <span class="score" id="draws">0</span>
+                </div>
+                <div class="player-score player-o">
+                    <span class="player-label" id="playerOLabel">Player O</span>
+                    <span class="score" id="scoreO">0</span>
+                </div>
+            </div>
+
+            <!-- Current Turn Indicator -->
+            <div class="turn-indicator">
+                <span id="turnText">Player X's Turn</span>
+                <div class="turn-symbol" id="turnSymbol">X</div>
+            </div>
+
+            <!-- Game Board -->
+            <div class="game-board" id="gameBoard">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+
+            <!-- Winning Line -->
+            <div class="winning-line" id="winningLine"></div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <button class="control-btn restart-btn" onclick="restartGame()">
+                    🔄 Restart
+                </button>
+                <button class="control-btn menu-btn" onclick="backToMenu()">
+                    📋 Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Modal -->
+        <div class="modal" id="resultModal">
+            <div class="modal-content">
+                <div class="result-icon" id="resultIcon">🏆</div>
+                <h2 id="resultText">Player X Wins!</h2>
+                <div class="modal-buttons">
+                    <button class="modal-btn play-again" onclick="restartGame()">Play Again</button>
+                    <button class="modal-btn menu" onclick="backToMenu()">Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <p>Made with ❤️ | Free & Open Source</p>
+        </footer>
+    </div>
+
+    <!-- Sound Effects (Optional) -->
+    <audio id="clickSound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="winSound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
